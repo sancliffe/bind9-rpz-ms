@@ -1,0 +1,88 @@
+$TTL 1H
+@       IN      SOA     localhost. root.localhost. (
+                              2026052702 ; Serial — increment (YYYYMMDDnn) on every change
+                              1h         ; Refresh
+                              15m        ; Retry
+                              30d        ; Expire
+                              2h )       ; Negative Cache TTL
+        IN      NS      localhost.
+
+; =============================================================
+; BIND9 RPZ SINKHOLE: Windows Update & Telemetry Blocking
+; =============================================================
+; Purpose   : Block Windows Update, Delivery Optimization, and 
+;             update telemetry by sinkholing to 0.0.0.0 via RPZ.
+; =============================================================
+
+; -------------------------------------------------------------
+; Core Windows Update domains
+; -------------------------------------------------------------
+windowsupdate.microsoft.com      IN  A  0.0.0.0
+*.windowsupdate.microsoft.com    IN  A  0.0.0.0
+
+update.microsoft.com             IN  A  0.0.0.0
+*.update.microsoft.com           IN  A  0.0.0.0
+
+download.windowsupdate.com       IN  A  0.0.0.0
+*.download.windowsupdate.com     IN  A  0.0.0.0
+
+download.microsoft.com           IN  A  0.0.0.0
+*.download.microsoft.com         IN  A  0.0.0.0
+
+wustat.windows.com               IN  A  0.0.0.0
+*.wustat.windows.com             IN  A  0.0.0.0
+
+ntservicepack.microsoft.com      IN  A  0.0.0.0
+*.ntservicepack.microsoft.com    IN  A  0.0.0.0
+
+; -------------------------------------------------------------
+; Windows Update delivery / CDN endpoints
+; -------------------------------------------------------------
+delivery.mp.microsoft.com        IN  A  0.0.0.0
+*.delivery.mp.microsoft.com      IN  A  0.0.0.0
+
+dl.delivery.mp.microsoft.com     IN  A  0.0.0.0
+*.dl.delivery.mp.microsoft.com   IN  A  0.0.0.0
+
+emdl.ws.microsoft.com            IN  A  0.0.0.0
+*.emdl.ws.microsoft.com          IN  A  0.0.0.0
+
+fe2.update.microsoft.com         IN  A  0.0.0.0
+fe3.delivery.mp.microsoft.com    IN  A  0.0.0.0
+fe3cr.delivery.mp.microsoft.com  IN  A  0.0.0.0
+sls.update.microsoft.com         IN  A  0.0.0.0
+slscr.update.microsoft.com       IN  A  0.0.0.0
+tsfe.trafficshaping.microsoft.com IN A  0.0.0.0
+
+; -------------------------------------------------------------
+; Windows Store / UWP app update endpoints
+; -------------------------------------------------------------
+store.microsoft.com              IN  A  0.0.0.0
+*.store.microsoft.com            IN  A  0.0.0.0
+
+displaycatalog.mp.microsoft.com  IN  A  0.0.0.0
+storeedgefd.dsx.mp.microsoft.com IN  A  0.0.0.0
+purchase.mp.microsoft.com        IN  A  0.0.0.0
+
+; -------------------------------------------------------------
+; Delivery Optimization (peer-to-peer update delivery)
+; -------------------------------------------------------------
+geo.prod.do.dsp.trafficmanager.net   IN  A  0.0.0.0
+kv601.prod.do.dsp.trafficmanager.net IN  A  0.0.0.0
+*.do.dsp.trafficmanager.net          IN  A  0.0.0.0
+
+; -------------------------------------------------------------
+; Telemetry / diagnostics
+; -------------------------------------------------------------
+settings-win.data.microsoft.com      IN  A  0.0.0.0
+v10.events.data.microsoft.com        IN  A  0.0.0.0
+v20.events.data.microsoft.com        IN  A  0.0.0.0
+watson.telemetry.microsoft.com       IN  A  0.0.0.0
+umwatsonc.events.data.microsoft.com  IN  A  0.0.0.0
+
+; =============================================================
+; EXCLUDED DOMAINS
+; - dns.msftncsi.com was intentionally removed to prevent 
+;   breaking the NCSI (Network Connectivity Status Indicator)
+;   which triggers the "No Internet" globe icon.
+; =============================================================
